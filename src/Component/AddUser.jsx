@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router";
 import { FaArrowRight, FaSave } from "react-icons/fa";
 import style from "../style.module.css";
+import axios from "axios";
 
 const AddUser = () => {
     const navigate = useNavigate();
@@ -23,9 +24,11 @@ const AddUser = () => {
 
     const { userId } = useParams();
 
-    const handleSubmit = (e) => {
+    const handleAddUser = (e) => {
         e.preventDefault();
-        console.log("Form Data Submitted:", formData);
+        axios.post('https://jsonplaceholder.typicode.com/users' , data).then(res=>{
+            console.log(res);
+        })
     };
 
     return (
@@ -36,7 +39,7 @@ const AddUser = () => {
 
             <div className="flex justify-center">
                 <form
-                    onSubmit={handleSubmit}
+                    onSubmit={handleAddUser}
                     className="w-full max-w-3xl bg-gray-800 rounded-xl shadow-xl p-6 border border-gray-700"
                 >
                     {/* بخش اطلاعات اصلی */}
@@ -126,8 +129,6 @@ const AddUser = () => {
                             </div>
                         </div>
                     </div>
-
-{/* 8:34 section 5 part 5 */}
 
                     {/* دکمه‌ها */}
                     <div className="flex justify-between items-center pt-4 border-t border-gray-700">
