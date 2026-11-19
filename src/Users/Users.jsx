@@ -111,9 +111,11 @@ const Users = () => {
                                     <td className="p-4">{u.username}</td>
                                     <td className="p-4">{u.email}</td>
                                     <td className="p-4 flex justify-center gap-4 text-xl">
-                                        <Link to="/user/add/2">
-                                            <button className="text-blue-400 hover:text-blue-300"><FaEdit /></button>
-                                        </Link>
+
+                                        <button className="text-blue-400 hover:text-blue-300"
+                                            onClick={()=>navigate(`/user/add/${u.id}`)}>
+                                            <FaEdit/>
+                                        </button>
 
                                         <button className="text-red-400 hover:text-red-300"
                                             onClick={() => handleDelete(u.id)}><FaTrash /></button>

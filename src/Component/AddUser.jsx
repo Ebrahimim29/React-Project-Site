@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router";
 import { FaArrowRight, FaSave } from "react-icons/fa";
 import style from "../style.module.css";
 import axios from "axios";
+import swal from 'sweetalert';
+
 
 const AddUser = () => {
     const navigate = useNavigate();
-    const params = useLocation();
+    // const params = useLocation();
     // console.log(params);
+    const { userId } = useParams();
 
     const [data, setData] = useState({
         name: "",
@@ -21,15 +24,45 @@ const AddUser = () => {
         }
     })
 
-
-    const { userId } = useParams();
-
     const handleAddUser = (e) => {
         e.preventDefault();
-        axios.post('https://jsonplaceholder.typicode.com/users' , data).then(res=>{
-            console.log(res);
-        })
+        if (!userId) {
+            axios.post('https://jsonplaceholder.typicode.com/users', data).then(res => {
+                console.log(res);
+                swal(`${res.data.name} Added In Your List`, {
+                    icon: "success",
+                    buttons: "OK"
+                })
+            })
+        } else{
+            axios.put(`https://jsonplaceholder.typicode.com/users/${userId}` , data).then(res=>{
+                console.log(res);                
+                swal(`${res.data.name} Edited In Your List`, {
+                    icon: "success",
+                    buttons: "Ok"
+                })
+            })
+        }
     };
+
+    // بخش پنجم قسمت 6 دقیقه 9
+
+    useEffect(() => {
+        axios.get(`https://jsonplaceholder.typicode.com/users/${userId}`).then(res => {
+            setData({
+                name: res.data.name,
+                username: res.data.username,
+                email: res.data.email,
+                address: {
+                    street: res.data.address.street,
+                    city: res.data.address.city,
+                    suite: res.data.address.suite,
+                    zipcode: res.data.address.zipcode
+                }
+
+            })
+        })
+    }, [])
 
     return (
         <div className={`${style.item_content} mt-5 p-6 bg-gray-900 min-h-screen text-white`}>
