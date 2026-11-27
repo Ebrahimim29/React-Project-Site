@@ -9,10 +9,12 @@ const Users = () => {
 
     const navigate = useNavigate();
     const [users, setUsers] = useState([]);
+    const [mainUsers, setMainUsers] = useState([]);
 
     useEffect(() => {
         axios.get('https://jsonplaceholder.typicode.com/users').then(res => {
-            setUsers(res.data)
+            setUsers(res.data);
+            setMainUsers(res.data);
         }).catch(err => {
             console.log(err);
         })
@@ -53,21 +55,10 @@ const Users = () => {
             })
     }
 
-    // ----------Async & Await:
-
-    // const prom  = (id) => {
-    //     return axios.get(`https://jsonplaceholder.typicode.com/users/${id}`)
-    // }
-
-    // const func = async (id) => {
-    //     const res = await prom(id);
-    //     console.log(res.data);        
-    //     console.log(id);        
-    // }
-
-    // for (const item of [1,2,3,4,5,6]){
-    //     func(item)
-    // }
+    const handleSearch = (e) => {
+        setUsers(mainUsers.filter(u=>u.name.includes(e.target.value)))
+        // console.log(e.target.value);        
+    }
 
     return (
         <div className={`${style.item_content} mt-5 p-6 bg-gray-900 min-h-screen text-white`}>
@@ -79,6 +70,7 @@ const Users = () => {
                     <input
                         type="text"
                         placeholder="جستجو..."
+                        onChange={handleSearch}
                         className="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:border-blue-500 text-white"
                     />
                 </div>

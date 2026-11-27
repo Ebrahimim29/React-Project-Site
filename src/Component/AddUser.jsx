@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Outlet, useNavigate, useParams } from "react-router";
 import { FaArrowRight, FaSave } from "react-icons/fa";
 import style from "../style.module.css";
 import axios from "axios";
@@ -8,8 +8,6 @@ import swal from 'sweetalert';
 
 const AddUser = () => {
     const navigate = useNavigate();
-    // const params = useLocation();
-    // console.log(params);
     const { userId } = useParams();
 
     const [data, setData] = useState({
@@ -45,8 +43,7 @@ const AddUser = () => {
         }
     };
 
-    // بخش پنجم قسمت 6 دقیقه 9
-
+  
     useEffect(() => {
         axios.get(`https://jsonplaceholder.typicode.com/users/${userId}`).then(res => {
             setData({
@@ -75,7 +72,6 @@ const AddUser = () => {
                     onSubmit={handleAddUser}
                     className="w-full max-w-3xl bg-gray-800 rounded-xl shadow-xl p-6 border border-gray-700"
                 >
-                    {/* بخش اطلاعات اصلی */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label className="block text-sm font-medium text-gray-300 mb-2">نام و نام خانوادگی</label>
@@ -116,7 +112,6 @@ const AddUser = () => {
                         </div>
                     </div>
 
-                    {/* بخش آدرس */}
                     <div className="border-t border-gray-700 pt-6 mb-8">
                         <h5 className="text-lg font-medium text-gray-200 mb-4">آدرس</h5>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -163,7 +158,6 @@ const AddUser = () => {
                         </div>
                     </div>
 
-                    {/* دکمه‌ها */}
                     <div className="flex justify-between items-center pt-4 border-t border-gray-700">
                         <button className="flex items-center gap-2 bg-gray-600 hover:bg-gray-500 text-white px-5 py-2.5 rounded-lg transition-colors"
                             onClick={() => navigate(-1)}
